@@ -1,5 +1,6 @@
 import os
 import psycopg
+import json
 from dotenv import load_dotenv
 from psycopg.rows import dict_row
 
@@ -40,3 +41,6 @@ print('-' * 63)
 
 for p in resultado:
     print(f"{p['titulo']:<35} | R$ {p['valor']:>9.2f} | {p['status']:<10}")
+
+with open('projetos_concluido.json', 'w', encoding='utf-8') as f:
+    json.dump(resultado, f, ensure_ascii=False, indent=4)
